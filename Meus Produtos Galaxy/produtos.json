@@ -1,0 +1,44 @@
+[
+  {
+    "nome": "Galaxy Book 4",
+    "preço": "4000.00",
+    "quantidade": "1",
+    "url_foto": "https://fujioka.vteximg.com.br/arquivos/ids/279897-1000-1000/p_59194_alta_1.jpg?v=638768752021970000"
+  },
+  {
+    "nome": "Galaxy S23 FE",
+    "quantidade": "1",
+    "preço": "2400.00",
+    "url_foto": "https://m.media-amazon.com/images/I/616KvAi+nrL._AC_UF1000,1000_QL80_.jpg"
+  },
+  {
+    "nome": "Galaxy Tab S9 Fe +",
+    "quantidade": "1",
+    "preço": "2800.00",
+    "url_foto": "https://samsungbrshop.vtexassets.com/arquivos/ids/223799/Galaxy-Tab-S9-FE-Plus_Gray_Product-Image_Combo_RGB1000x1000.jpg?v=638334095344430000"
+  },
+  {
+    "nome": "Galaxy Fit 3",
+    "quantidade": "1",
+    "preço": "500.00",
+    "url_foto": "https://images.samsung.com/is/image/samsung/p6pim/br/sm-r390nzaazto/gallery/br-galaxy-fit3-r390-sm-r390nzaazto-539970886?$684_547_PNG$"
+  },
+  {
+    "nome": "Galaxy Buds FE",
+    "quantidade": "1",
+    "preço": "700.00",
+    "url_foto": "https://mirandacomputacao.jetassets.com.br/produto/47672-principal.png"
+  },
+  {
+    "nome": "Smart TV 55\" QLED Samsung",
+    "preço": "2500.00",
+    "quantidade": "1",
+    "url_foto": "https://images.samsung.com/is/image/samsung/p6pim/br/qn55q65dagxzd/gallery/br-qled-q60d-501242-qn55q65dagxzd-540575680?$684_547_PNG$"
+  },
+  {
+    "nome": "Lava e Seca Samsumg",
+    "preço": "4000.00",
+    "quantidade": "1",
+    "url_foto": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA2Jb3cIeo-KRBkIHmezfChFmdANg7FKIf2A&s"
+  }
+]
