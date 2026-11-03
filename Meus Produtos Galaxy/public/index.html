@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Meus Produtos Galaxy</title>
+    <meta name="description" content="Minha coleção de produtos Samsung Galaxy em 3D: smartphone, tablet, notebook, fones, pulseira, TV e lava e seca.">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "/vendor/three/build/three.module.js",
+            "three/addons/": "/vendor/three/examples/jsm/",
+            "gsap": "/vendor/gsap/index.js",
+            "gsap/ScrollTrigger": "/vendor/gsap/ScrollTrigger.js",
+            "lenis": "/vendor/lenis/lenis.mjs"
+        }
+    }
+    </script>
+</head>
+<body class="page-home is-loading">
+    <a class="skip-link" href="#vitrine">Pular para a vitrine</a>
+
+    <!-- Carregamento -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader-inner">
+            <div class="loader-orb"></div>
+            <p class="loader-word"><span>G</span><span>A</span><span>L</span><span>A</span><span>X</span><span>Y</span></p>
+            <p class="loader-count"><span data-loader-count>0</span>%</p>
+        </div>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- Navegação -->
+    <header class="nav">
+        <a class="nav-logo" href="/" aria-label="Meus Produtos Galaxy — início">
+            <span class="logo-orb" aria-hidden="true"></span>
+            <span>Galaxy</span>
+        </a>
+        <nav class="nav-links" aria-label="Principal">
+            <a href="#vitrine">Vitrine 3D</a>
+            <a href="#colecao">Coleção</a>
+            <a href="#numeros">Números</a>
+            <a href="#gerenciar">Gerenciar</a>
+        </nav>
+        <a class="btn btn-small btn-primary nav-cta" href="/painel" data-magnetic>Painel</a>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span>
+        </button>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+        <a href="#vitrine"><small>01</small>Vitrine 3D</a>
+        <a href="#colecao"><small>02</small>Coleção</a>
+        <a href="#numeros"><small>03</small>Números</a>
+        <a href="#gerenciar"><small>04</small>Gerenciar</a>
+        <a href="/painel"><small>05</small>Painel</a>
+    </nav>
+
+    <!-- Camadas de fundo + palco 3D -->
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="ghost-word" aria-hidden="true"><span></span></div>
+    <canvas id="gl" class="gl" aria-hidden="true"></canvas>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="topo">
+            <div class="hero-media" aria-hidden="true">
+                <video class="hero-video" src="/media/nebula.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <div class="hero-shade"></div>
+                <div class="hero-grid"></div>
+            </div>
+            <div class="hero-content">
+                <p class="eyebrow hero-eyebrow"><span class="pulse"></span>Coleção pessoal · Samsung Galaxy</p>
+                <h1 class="hero-title">
+                    <span class="hero-kicker">Meus produtos</span>
+                    <span class="hero-word" id="heroWord">GALAXY</span>
+                </h1>
+                <p class="hero-sub">Cada dispositivo da minha coleção, recriado em <em>3D</em>. Role a página e entre em órbita.</p>
+                <div class="hero-ctas">
+                    <a class="btn btn-primary" href="#vitrine" data-magnetic>
+                        Explorar em 3D
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+                    </a>
+                    <a class="btn btn-ghost" href="/painel" data-magnetic>Gerenciar produtos</a>
+                </div>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-stat"><strong data-total-itens>—</strong><span>produtos</span></div>
+                <div class="scroll-cue" aria-hidden="true"><span></span>Role</div>
+                <div class="hero-stat hero-stat-right"><strong data-total-valor>—</strong><span>em tecnologia</span></div>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <section class="marquee" aria-label="Produtos da coleção">
+            <div class="marquee-row" data-dir="1"><div class="marquee-track" data-marquee></div></div>
+            <div class="marquee-row marquee-row-alt" data-dir="-1"><div class="marquee-track" data-marquee></div></div>
+        </section>
+
+        <!-- MANIFESTO -->
+        <section class="manifesto">
+            <p class="eyebrow">O ecossistema</p>
+            <p class="manifesto-text" data-manifesto>
+                Do bolso ao pulso, da mesa à sala de estar. Uma coleção pensada para trabalhar junta, conectar tudo e
+                transformar o dia a dia em algo um pouco mais extraordinário.
+            </p>
+        </section>
+
+        <!-- VITRINE 3D -->
+        <section class="showcase" id="vitrine" aria-label="Vitrine 3D">
+            <ol class="showcase-rail" aria-label="Produtos na vitrine"></ol>
+            <div class="chapters"></div>
+        </section>
+
+        <!-- COLEÇÃO -->
+        <section class="collection" id="colecao">
+            <div class="collection-pin">
+                <header class="section-head">
+                    <p class="eyebrow">A coleção completa</p>
+                    <h2 class="section-title" data-split>Todos os produtos</h2>
+                    <p class="section-lead" data-reveal>Arraste, deslize ou role. Toque em um produto para abrir o visualizador 3D.</p>
+                </header>
+                <div class="collection-viewport">
+                    <div class="collection-track"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NÚMEROS -->
+        <section class="numbers" id="numeros">
+            <header class="section-head">
+                <p class="eyebrow">Em números</p>
+                <h2 class="section-title" data-split>A galáxia em dados</h2>
+            </header>
+            <div class="bento">
+                <article class="tile tile-total" data-reveal>
+                    <div class="aurora" aria-hidden="true"></div>
+                    <span class="tile-label">Valor total da coleção</span>
+                    <strong class="tile-value" data-count-valor>R$ 0</strong>
+                    <div class="bars" aria-label="Preço de cada produto"></div>
+                </article>
+                <article class="tile" data-reveal data-reveal-delay="0.08">
+                    <span class="tile-label">Produtos</span>
+                    <strong class="tile-value" data-count-itens>0</strong>
+                    <span class="tile-foot">modelos diferentes</span>
+                </article>
+                <article class="tile" data-reveal data-reveal-delay="0.16">
+                    <span class="tile-label">Unidades</span>
+                    <strong class="tile-value" data-count-unidades>0</strong>
+                    <span class="tile-foot">no estoque</span>
+                </article>
+                <article class="tile tile-top" data-reveal data-reveal-delay="0.1">
+                    <span class="tile-label">Mais valioso</span>
+                    <div class="tile-top-body"></div>
+                </article>
+                <article class="tile tile-cats" data-reveal data-reveal-delay="0.18">
+                    <span class="tile-label">Categorias</span>
+                    <div class="chips"></div>
+                </article>
+                <article class="tile" data-reveal data-reveal-delay="0.24">
+                    <span class="tile-label">Preço médio</span>
+                    <strong class="tile-value tile-value-sm" data-count-media>R$ 0</strong>
+                    <span class="tile-foot">por produto</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- GERENCIAR -->
+        <section class="manage" id="gerenciar">
+            <div class="manage-media" aria-hidden="true">
+                <video src="/media/ring.mp4" autoplay muted loop playsinline preload="none"></video>
+                <div class="manage-shade"></div>
+            </div>
+            <div class="manage-inner">
+                <header class="section-head">
+                    <p class="eyebrow">Sistema de gestão</p>
+                    <h2 class="section-title" data-split>Gerencie sua galáxia</h2>
+                </header>
+                <ul class="action-list">
+                    <li><a href="/painel#adicionar" data-cursor="Abrir"><small>01</small><span>Adicionar produto</span><i aria-hidden="true">→</i></a></li>
+                    <li><a href="/painel#atualizar" data-cursor="Abrir"><small>02</small><span>Atualizar produto</span><i aria-hidden="true">→</i></a></li>
+                    <li><a href="/painel#excluir" data-cursor="Abrir"><small>03</small><span>Excluir produto</span><i aria-hidden="true">→</i></a></li>
+                    <li><a href="/painel#buscar" data-cursor="Abrir"><small>04</small><span>Buscar produto</span><i aria-hidden="true">→</i></a></li>
+                    <li><a href="#colecao" data-cursor="Ver"><small>05</small><span>Listar todos os produtos</span><i aria-hidden="true">→</i></a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <p>Meus Produtos Galaxy — um projeto de Linguagem de Programação.</p>
+            <a href="#topo" class="back-top" data-magnetic>Voltar ao topo ↑</a>
+        </div>
+        <p class="footer-word" aria-hidden="true">GALAXY</p>
+    </footer>
+
+    <noscript><p class="noscript">Ative o JavaScript para ver a vitrine em 3D. O <a href="/painel">painel</a> também precisa dele.</p></noscript>
+    <script type="module" src="/js/home.js"></script>
+</body>
+</html>

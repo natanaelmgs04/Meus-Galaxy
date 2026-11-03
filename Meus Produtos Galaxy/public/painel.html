@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Painel · Meus Produtos Galaxy</title>
+    <meta name="description" content="Adicione, atualize, exclua e busque os produtos da coleção Galaxy.">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/main.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "/vendor/three/build/three.module.js",
+            "three/addons/": "/vendor/three/examples/jsm/",
+            "gsap": "/vendor/gsap/index.js",
+            "gsap/ScrollTrigger": "/vendor/gsap/ScrollTrigger.js",
+            "lenis": "/vendor/lenis/lenis.mjs"
+        }
+    }
+    </script>
+</head>
+<body class="page-painel">
+    <a class="skip-link" href="#lista">Pular para a lista</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="nav">
+        <a class="nav-logo" href="/" aria-label="Meus Produtos Galaxy — início">
+            <span class="logo-orb" aria-hidden="true"></span><span>Galaxy</span>
+        </a>
+        <nav class="nav-links" aria-label="Principal">
+            <a href="/">Início</a>
+            <a href="/#vitrine">Vitrine 3D</a>
+            <a href="/#colecao">Coleção</a>
+            <a href="/painel" aria-current="page">Painel</a>
+        </nav>
+        <button class="btn btn-small btn-primary nav-cta" type="button" data-add>+ Adicionar</button>
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </header>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+        <a href="/"><small>01</small>Início</a>
+        <a href="/#vitrine"><small>02</small>Vitrine 3D</a>
+        <a href="/#colecao"><small>03</small>Coleção</a>
+        <a href="/painel"><small>04</small>Painel</a>
+    </nav>
+
+    <main class="dash">
+        <header class="dash-head">
+            <div>
+                <p class="eyebrow">Sistema de gestão de produtos</p>
+                <h1>Painel <em>Galaxy</em></h1>
+                <p>Adicione, atualize, exclua e busque os produtos da sua coleção.</p>
+            </div>
+            <button class="btn btn-primary" type="button" data-add data-magnetic>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Adicionar produto
+            </button>
+        </header>
+
+        <section class="dash-stats" aria-label="Resumo">
+            <div class="stat"><span>Produtos</span><strong data-s-itens>—</strong></div>
+            <div class="stat"><span>Unidades</span><strong data-s-unidades>—</strong></div>
+            <div class="stat"><span>Valor total</span><strong data-s-valor>—</strong></div>
+            <div class="stat"><span>Mais caro</span><strong data-s-top>—</strong></div>
+        </section>
+
+        <div class="toolbar" id="buscar" role="search">
+            <label class="search">
+                <span class="sr-only">Buscar por nome</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" placeholder="Buscar por nome…" autocomplete="off" data-q>
+            </label>
+            <label class="qty-filter">
+                <span class="sr-only">Filtrar por quantidade</span>
+                <input class="input" type="number" min="0" inputmode="numeric" placeholder="Quantidade" data-qtd>
+            </label>
+            <div class="view-toggle" role="group" aria-label="Modo de exibição">
+                <button type="button" class="is-active" data-view="list" aria-label="Lista"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+                <button type="button" data-view="grid" aria-label="Grade"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+            </div>
+        </div>
+        <p class="result-info" aria-live="polite" data-info></p>
+
+        <section class="plist" id="lista" aria-label="Produtos"></section>
+    </main>
+
+    <!-- Gaveta: adicionar / atualizar -->
+    <div class="sheet-backdrop" data-close></div>
+    <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-lenis-prevent>
+        <div class="sheet-head">
+            <div>
+                <p class="eyebrow" data-sheet-eyebrow>Novo produto</p>
+                <h2 id="sheet-title" data-sheet-title>Adicionar produto</h2>
+                <p data-sheet-desc>Preencha os dados. A pré-visualização atualiza enquanto você digita.</p>
+            </div>
+            <button class="icon-btn" type="button" data-close aria-label="Fechar">
+                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+
+        <div class="preview" aria-hidden="true">
+            <div class="preview-photo" data-pv-photo></div>
+            <div>
+                <em data-pv-cat>Produto</em>
+                <strong data-pv-nome>Nome do produto</strong>
+                <span data-pv-meta>R$ 0,00 · 0 un.</span>
+            </div>
+        </div>
+
+        <form class="form" action="/adicionar-produto" method="post" novalidate data-form>
+            <div class="field">
+                <label for="f-nome">Nome do produto</label>
+                <input class="input" id="f-nome" name="nome" required maxlength="80" placeholder="Ex.: Galaxy S24 Ultra" autocomplete="off">
+                <span class="hint">O tipo de modelo 3D é escolhido pelo nome (ex.: “Galaxy Tab”, “Buds”, “TV”).</span>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="f-preco">Preço (R$)</label>
+                    <input class="input" id="f-preco" name="preço" required inputmode="decimal" placeholder="1.299,90" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="f-qtd">Quantidade</label>
+                    <input class="input" id="f-qtd" name="quantidade" type="number" min="0" step="1" required inputmode="numeric" placeholder="1">
+                </div>
+            </div>
+            <div class="field">
+                <label for="f-url">URL da imagem</label>
+                <input class="input" id="f-url" name="url_foto" type="url" placeholder="https://exemplo.com/foto.jpg" autocomplete="off">
+                <span class="hint">Opcional. Sem imagem, o produto ganha um cartão com as iniciais.</span>
+            </div>
+            <p class="form-error" role="alert" data-form-error></p>
+            <button class="btn btn-primary" type="submit" data-submit>Adicionar produto</button>
+        </form>
+    </aside>
+
+    <!-- Modal: excluir -->
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+        <div class="modal-card">
+            <div class="modal-icon" aria-hidden="true">!</div>
+            <h3 id="modal-title">Excluir produto?</h3>
+            <p id="modal-desc" data-modal-desc></p>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" type="button" data-close>Cancelar</button>
+                <button class="btn btn-danger" type="button" data-confirm-delete>Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/painel.js"></script>
+</body>
+</html>
