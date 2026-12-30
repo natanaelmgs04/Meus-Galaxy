@@ -1,5 +1,5 @@
 {
-  "name": "meus-produtos-galaxy",
+  "name": "orbita",
   "version": "2.0.0",
   "private": true,
   "description": "Coleção de produtos Samsung Galaxy em 3D com CRUD em Express",

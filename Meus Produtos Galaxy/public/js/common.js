@@ -26,7 +26,7 @@ export const CATEGORIAS = {
     band: { rotulo: 'Pulseira', cor: '#2ec4b6', frase: 'Saúde, sono e treinos acompanhados no pulso, com bateria para a semana toda.', chips: ['Monitor cardíaco', 'Sono', 'Bateria longa'] },
     tv: { rotulo: 'Smart TV', cor: '#3a0ca3', frase: 'Cores Quantum Dot em 55 polegadas. O cinema da casa, agora em outra galáxia.', chips: ['QLED 4K', 'Quantum Dot', 'Smart Hub'] },
     washer: { rotulo: 'Lava e Seca', cor: '#4895ef', frase: 'Lava, seca e cuida das roupas com eficiência — o tambor gira enquanto você rola.', chips: ['Lava e seca', 'Motor Inverter', 'Eficiência'] },
-    generic: { rotulo: 'Produto', cor: '#b5179e', frase: 'Mais um item para a sua coleção Galaxy.', chips: ['Galaxy', 'Ecossistema'] }
+    generic: { rotulo: 'Produto', cor: '#b5179e', frase: 'Mais um item para a sua coleção.', chips: ['Coleção', 'Ecossistema'] }
 };
 
 // Mesma regra do servidor: o nome define qual modelo 3D o produto recebe

@@ -25,7 +25,7 @@ async function main() {
     const cat = CATEGORIAS[p.categoria] || CATEGORIAS.generic;
 
     // painel de informações
-    document.title = `${p.nome} · Meus Produtos Galaxy`;
+    document.title = `${p.nome} · Órbita`;
     document.documentElement.style.setProperty('--chapter', cat.cor);
     document.documentElement.style.setProperty('--c', cat.cor);
     $('[data-cat]').textContent = cat.rotulo;

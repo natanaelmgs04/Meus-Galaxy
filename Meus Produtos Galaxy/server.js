@@ -248,7 +248,7 @@ app.get('/img', async (req, res) => {
     try {
         const resposta = await fetch(url, {
             signal: AbortSignal.timeout(12000),
-            headers: { 'User-Agent': 'Mozilla/5.0 (MeusProdutosGalaxy)', Accept: 'image/*' }
+            headers: { 'User-Agent': 'Mozilla/5.0 (Orbita)', Accept: 'image/*' }
         });
         const tipo = resposta.headers.get('content-type') || '';
         if (!resposta.ok || !tipo.startsWith('image/')) return res.status(502).send('Imagem indisponível');
@@ -292,11 +292,11 @@ function escapeHtml(s) {
 function mensagemHtml(titulo, mensagem, tipo = 'success', voltarPara = '/painel') {
     const cor = tipo === 'success' ? '#4cc9f0' : '#f72585';
     return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(titulo)} · Meus Produtos Galaxy</title><link rel="stylesheet" href="/css/main.css"></head>
+<title>${escapeHtml(titulo)} · Órbita</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/main.css"></head>
 <body class="page-message"><main class="message-card" style="--msg:${cor}">
 <span class="eyebrow">${tipo === 'success' ? 'Tudo certo' : 'Algo deu errado'}</span>
 <h1>${escapeHtml(titulo)}</h1><p>${escapeHtml(mensagem)}</p>
-<a class="btn btn-primary" href="${escapeHtml(voltarPara)}">Voltar</a></main></body></html>`;
+<a class="btn btn-primary" href="${escapeHtml(voltarPara)}">Voltar</a></main><footer><script src="/js/assinatura.js"></script></footer></body></html>`;
 }
 
 app.post('/adicionar-produto', (req, res) => {

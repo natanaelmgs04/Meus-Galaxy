@@ -163,7 +163,7 @@ function phoneTex() {
         ctx.fillStyle = '#fff';
         ctx.textAlign = 'left';
         ctx.font = `600 28px ${FONT}`;
-        ctx.fillText('Meus Produtos Galaxy', 146, h * 0.62 + 56);
+        ctx.fillText('Órbita', 146, h * 0.62 + 56);
         ctx.font = `400 24px ${FONT}`;
         ctx.globalAlpha = 0.75;
         ctx.fillText('Sua coleção foi atualizada', 146, h * 0.62 + 92);
@@ -198,7 +198,7 @@ function tabletTex() {
         ctx.fillText('Notas', w - 510, 170);
         ctx.font = `400 30px ${FONT}`;
         ctx.globalAlpha = 0.8;
-        ['• Desenhar com a S Pen', '• Revisar projeto', '• Galaxy em 3D'].forEach((t, i) => ctx.fillText(t, w - 510, 230 + i * 48));
+        ['• Desenhar com a S Pen', '• Revisar projeto', '• Órbita em 3D'].forEach((t, i) => ctx.fillText(t, w - 510, 230 + i * 48));
         ctx.globalAlpha = 1;
         card(90, 420, 620, 300);
         const g = ctx.createLinearGradient(130, 0, 670, 0);
@@ -233,7 +233,7 @@ function laptopTex() {
         g.addColorStop(0, BRAND.blue); g.addColorStop(1, BRAND.pink);
         ctx.fillStyle = g;
         ctx.font = `800 180px ${FONT}`;
-        ctx.fillText('GALAXY', 250, 420);
+        ctx.fillText('ÓRBITA', 250, 420);
         ctx.fillStyle = 'rgba(255,255,255,0.75)';
         ctx.font = `400 40px ${FONT}`;
         ctx.fillText('Meus produtos, em outra dimensão.', 256, 490);

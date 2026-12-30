@@ -1,4 +1,6 @@
-# Meus Produtos Galaxy
+<img src="public/logo.svg" width="88" alt="Logo da Órbita">
+
+# Órbita
 
 Coleção pessoal de produtos Samsung Galaxy com vitrine em 3D e sistema de gestão (CRUD) em Node.js + Express.
 
